@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}{{ activity.name }} – SportFinder{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">Strona główna</a></li>
+    <li class="breadcrumb-item"><a href="/szukaj">Zajęcia</a></li>
+    <li class="breadcrumb-item active">{{ activity.name }}</li>
+  </ol>
+</nav>
+
+<div class="row g-4">
+  <!-- Main details -->
+  <div class="col-12 col-lg-8">
+    <div class="card border-0 shadow">
+      <div class="card-body p-4">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-start mb-3">
+          <div>
+            <span class="badge bg-primary-subtle text-primary rounded-pill mb-2 fs-6">
+              {{ activity.category.icon }} {{ activity.category.name }}
+            </span>
+            <h1 class="h2 fw-bold">{{ activity.name }}</h1>
+          </div>
+          <span class="badge level-badge-{{ activity.level.value }} rounded-pill fs-6">
+            {{ activity.level_label }}
+          </span>
+        </div>
+
+        <!-- Description -->
+        {% if activity.description %}
+        <p class="lead text-muted">{{ activity.description }}</p>
+        <hr>
+        {% endif %}
+
+        <!-- Details grid -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6">
+            <div class="detail-item p-3 rounded-3 bg-light">
+              <div class="small text-muted mb-1"><i class="bi bi-geo-alt-fill text-primary me-1"></i>Lokalizacja</div>
+              <div class="fw-semibold">{{ activity.location.city }}</div>
+              {% if activity.location.district %}
+              <div class="small text-muted">{{ activity.location.district }}</div>
+              {% endif %}
+              <div class="small text-muted">{{ activity.location.address }}</div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="detail-item p-3 rounded-3 bg-light">
+              <div class="small text-muted mb-1"><i class="bi bi-clock-fill text-primary me-1"></i>Harmonogram</div>
+              <div class="fw-semibold">{{ activity.schedule }}</div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="detail-item p-3 rounded-3 bg-light">
+              <div class="small text-muted mb-1"><i class="bi bi-currency-dollar text-primary me-1"></i>Cena</div>
+              <div class="fw-bold fs-5 text-success">{{ activity.price_display }}</div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="detail-item p-3 rounded-3 bg-light">
+              <div class="small text-muted mb-1"><i class="bi bi-people-fill text-primary me-1"></i>Miejsca</div>
+              <div class="fw-semibold {% if activity.spots_available == 0 %}text-danger{% elif activity.spots_available <= 3 %}text-warning{% else %}text-success{% endif %}">
+                {{ activity.spots_status }}
+              </div>
+              <div class="small text-muted">{{ activity.spots_available }} z {{ activity.spots_total }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructor -->
+        {% if activity.instructor %}
+        <div class="d-flex align-items-center gap-2 mt-2">
+          <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:42px;height:42px;">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <div>
+            <div class="small text-muted">Instruktor</div>
+            <div class="fw-semibold">{{ activity.instructor }}</div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar: action card -->
+  <div class="col-12 col-lg-4">
+    <div class="card border-0 shadow sticky-top" style="top: 80px;">
+      <div class="card-body p-4 text-center">
+        <div class="display-5 fw-bold text-success mb-1">{{ activity.price_display }}</div>
+        <p class="text-muted small mb-3">za zajęcia</p>
+
+        <!-- Spots progress bar -->
+        {% set pct = ((activity.spots_total - activity.spots_available) / activity.spots_total * 100) | int %}
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small text-muted mb-1">
+            <span>Zajęte miejsca</span>
+            <span>{{ pct }}%</span>
+          </div>
+          <div class="progress" style="height: 8px;">
+            <div
+              class="progress-bar {% if pct >= 90 %}bg-danger{% elif pct >= 60 %}bg-warning{% else %}bg-success{% endif %}"
+              style="width: {{ pct }}%"
+            ></div>
+          </div>
+        </div>
+
+        {% if activity.spots_available > 0 %}
+        <button class="btn btn-primary btn-lg w-100 mb-2" onclick="alert('Funkcja zapisu dostępna wkrótce!')">
+          <i class="bi bi-calendar-check me-2"></i>Zapisz się
+        </button>
+        {% else %}
+        <button class="btn btn-secondary btn-lg w-100 mb-2" disabled>
+          <i class="bi bi-x-circle me-2"></i>Brak miejsc
+        </button>
+        {% endif %}
+
+        <a href="/szukaj" class="btn btn-outline-secondary w-100">
+          <i class="bi bi-arrow-left me-1"></i>Wróć do wyników
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

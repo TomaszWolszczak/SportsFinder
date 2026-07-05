@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}SportFinder – Znajdź swoje zajęcia{% endblock %}
+
+{% block content %}
+<!-- Hero section -->
+<div class="hero-section rounded-4 p-5 mb-5 text-white text-center">
+  <h1 class="display-5 fw-bold mb-3">
+    <i class="bi bi-trophy-fill me-2"></i>Znajdź idealne zajęcia sportowe
+  </h1>
+  <p class="lead mb-4">Wyszukaj zajęcia po nazwie, lokalizacji, poziomie i cenie</p>
+
+  <form action="/szukaj" method="get" class="row g-2 justify-content-center">
+    <div class="col-12 col-md-6">
+      <div class="input-group input-group-lg shadow">
+        <span class="input-group-text bg-white border-0">
+          <i class="bi bi-search text-primary"></i>
+        </span>
+        <input
+          type="text"
+          name="q"
+          class="form-control border-0 fs-5"
+          placeholder="np. joga, pływanie, siłownia…"
+          autocomplete="off"
+        >
+        <button class="btn btn-warning fw-bold px-4" type="submit">Szukaj</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Category quick filters -->
+<section class="mb-5">
+  <h2 class="h4 fw-bold mb-3"><i class="bi bi-grid me-2 text-primary"></i>Kategorie</h2>
+  <div class="row g-3">
+    {% for cat in meta.categories %}
+    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+      <a href="/szukaj?category_id={{ cat.id }}" class="text-decoration-none">
+        <div class="card category-card h-100 text-center border-0 shadow-sm p-3">
+          <div class="fs-1 mb-2">{{ cat.icon }}</div>
+          <div class="fw-semibold small text-dark">{{ cat.name }}</div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- City quick filters -->
+<section class="mb-5">
+  <h2 class="h4 fw-bold mb-3"><i class="bi bi-geo-alt me-2 text-primary"></i>Miasta</h2>
+  <div class="d-flex flex-wrap gap-2">
+    {% for city in meta.cities %}
+    <a href="/szukaj?city={{ city }}" class="btn btn-outline-primary rounded-pill">
+      <i class="bi bi-pin-map me-1"></i>{{ city }}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Level quick filters -->
+<section>
+  <h2 class="h4 fw-bold mb-3"><i class="bi bi-bar-chart me-2 text-primary"></i>Poziom zaawansowania</h2>
+  <div class="d-flex flex-wrap gap-2">
+    {% for lvl in meta.levels %}
+    <a href="/szukaj?level={{ lvl.value }}" class="btn btn-outline-success rounded-pill">
+      {{ lvl.label }}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
